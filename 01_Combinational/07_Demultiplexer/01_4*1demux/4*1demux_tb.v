@@ -1,20 +1,34 @@
 
-module demux1to4(
-    input datain,
-    input [1:0] select,
-    output reg [3:0] y
-);
+module demux1to4_tb;
 
-    always @(*) begin
-        y = 4'd0;
+    reg datain;
+    reg [1:0] select;
+    wire [3:0] y;
 
-        case(select)
-            2'b00: y[0] = datain;
-            2'b01: y[1] = datain;
-            2'b10: y[2] = datain;
-            2'b11: y[3] = datain;
-        endcase
+    // DUT Instantiation
+    demux1to4 DUT (
+        .datain(datain),
+        .select(select),
+        .y(y)
+    );
+
+    initial begin
+        $dumpfile("dump.vcd");
+        $dumpvars(0, demux1to4_tb);
+
+        $monitor("datain=%b select=%b y=%b", datain, select, y);
+
+        datain = 0; select = 2'b00; #10;
+        datain = 1; select = 2'b00; #10;
+        datain = 1; select = 2'b01; #10;
+        datain = 1; select = 2'b10; #10;
+        datain = 1; select = 2'b11; #10;
+
+        datain = 0; select = 2'b11; #10;
+
+        $finish;
     end
 
 endmodule
+
 
