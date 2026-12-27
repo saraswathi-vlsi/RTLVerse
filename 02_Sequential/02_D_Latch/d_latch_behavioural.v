@@ -5,7 +5,7 @@ module d_latch_behavioral(
     output qbar
     );
     assign qbar = ~q ;
-    always@(d | en)begin
+    always@(*)begin
         case(en)
             1'b0 : q = q ;
             1'b1 : q = d ;
