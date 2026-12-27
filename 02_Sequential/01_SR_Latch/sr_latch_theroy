@@ -1,0 +1,9 @@
+
+module sr_latch_theory(
+    input s,r,
+    output q,
+    output qbar
+    );
+    nor(q , r , qbar) ;
+    nor(qbar , s , q) ;
+endmodule
