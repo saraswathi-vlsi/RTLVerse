@@ -30,3 +30,4 @@ module error_detector_tb;
         #10 $finish;
 
     end
+endmodule
