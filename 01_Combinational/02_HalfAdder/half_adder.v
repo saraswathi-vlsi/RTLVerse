@@ -6,4 +6,6 @@ module half_adder(
     );
     assign sum = a ^ b ;
     assign carry_out = a & b ;
+    /* xor x1(sum,a,b);
+    and a1(carry,a,b); */
 endmodule
